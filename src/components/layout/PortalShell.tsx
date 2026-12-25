@@ -288,41 +288,41 @@ export function PortalShell({ children }: PortalShellProps) {
             className="fixed inset-0 bg-black/35 backdrop-blur-[1px]"
             onClick={() => setMobileNavOpen(false)}
           />
-          <div className="relative w-64 max-w-[82vw] h-full z-50 animate-slide-in-right">
+          <div className="relative w-72 max-w-[85vw] h-full z-50 animate-slide-in-left">
             {renderSidebarContent()}
           </div>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-[#E6E1D6] px-5 sm:px-8 py-4">
-          <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-[#E6E1D6] px-4 sm:px-8 py-3 sm:py-4">
+          <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(true)}
-                className="lg:hidden p-2 rounded-lg border border-[#E6E1D6] text-[#141619] hover:bg-[#F7F5F0]"
+                className="lg:hidden p-2 rounded-lg border border-[#E6E1D6] text-[#141619] hover:bg-[#F7F5F0] shrink-0"
                 aria-label="Open menu"
               >
                 <Menu className="w-4 h-4" />
               </button>
-              <div>
-                <h1 className="text-base font-semibold text-[#141619] tracking-tight">
+              <div className="min-w-0">
+                <h1 className="text-sm sm:text-base font-semibold text-[#141619] tracking-tight truncate">
                   {currentMeta?.label || 'Templates & Studio'}
                 </h1>
-                <p className="text-xs text-[#68645E] hidden sm:block mt-0.5">
+                <p className="text-xs text-[#68645E] hidden sm:block mt-0.5 truncate">
                   {currentMeta?.hint || 'Design, approve & standardize Barcode email signatures'}
                 </p>
               </div>
             </div>
 
             {/* Demo Role Switcher */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
               <div className="hidden md:flex items-center gap-1.5 text-xs text-[#68645E]">
                 <Shield className="w-3.5 h-3.5 text-[#B89352]" />
                 <span>View as:</span>
               </div>
-              <div className="inline-flex bg-[#F7F5F0] border border-[#E6E1D6] rounded-lg p-1 gap-0.5">
+              <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto bg-[#F7F5F0] border border-[#E6E1D6] rounded-lg p-1 gap-0.5">
                 {(['Super Admin', 'Admin', 'User'] as UserRole[]).map((role) => {
                   const active = activeRole === role;
                   return (
@@ -330,7 +330,7 @@ export function PortalShell({ children }: PortalShellProps) {
                       key={role}
                       type="button"
                       onClick={() => setActiveRole(role)}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-md ${
+                      className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-md text-center whitespace-nowrap ${
                         active
                           ? 'bg-[#141619] text-white shadow-xs'
                           : 'text-[#68645E] hover:text-[#141619]'
@@ -345,7 +345,7 @@ export function PortalShell({ children }: PortalShellProps) {
           </div>
         </header>
 
-        <main className="flex-1 px-5 py-6 sm:px-8 sm:py-8">
+        <main className="flex-1 px-4 py-5 sm:px-8 sm:py-8">
           <div key={viewKey} className="max-w-[1360px] mx-auto animate-fade-in-up">
             {children}
           </div>

@@ -66,7 +66,7 @@ export function SignaturePreviewCard({
 
   return (
     <div className="bg-white border border-[#E6E1D6] rounded-xl overflow-hidden shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 px-5 py-3.5 border-b border-[#E6E1D6] bg-[#F7F5F0]/60">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 sm:px-5 py-3 border-b border-[#E6E1D6] bg-[#F7F5F0]/60">
         <div className="flex items-center gap-2">
           <div className="inline-flex bg-white border border-[#E6E1D6] rounded-lg p-0.5 gap-0.5">
             <button
@@ -164,9 +164,9 @@ export function SignaturePreviewCard({
       </div>
 
       {tab === 'preview' ? (
-        <div className="p-5 sm:p-6 bg-[#F7F5F0]/50 flex justify-center">
+        <div className="p-3 sm:p-6 bg-[#F7F5F0]/50 flex justify-center">
           <div
-            className={`w-full bg-white border border-[#E6E1D6] rounded-xl p-5 shadow-xs transition-all duration-300 ${
+            className={`w-full bg-white border border-[#E6E1D6] rounded-xl p-3.5 sm:p-5 shadow-xs transition-all duration-300 ${
               viewport === 'mobile' ? 'max-w-[375px]' : 'max-w-[660px]'
             }`}
           >

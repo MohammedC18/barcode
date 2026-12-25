@@ -165,13 +165,13 @@ export function EmployeePortalViews() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E6E1D6] rounded-md px-4 py-2.5">
-        <div className="flex items-center gap-2.5 text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E6E1D6] rounded-xl px-4 py-3">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 text-xs">
           <span className="font-medium text-[#68645E]">Acting as Employee:</span>
           <select
             value={employee.profileId}
             onChange={(e) => setActiveEmployeeId(e.target.value)}
-            className="text-xs font-medium text-[#141619] bg-[#F7F5F0] border border-[#E6E1D6] rounded px-2.5 py-1"
+            className="w-full sm:w-auto text-xs font-medium text-[#141619] bg-[#F7F5F0] border border-[#E6E1D6] rounded-lg px-2.5 py-1.5"
           >
             {employees.map((emp) => (
               <option key={emp.profileId} value={emp.profileId}>
@@ -180,9 +180,9 @@ export function EmployeePortalViews() {
             ))}
           </select>
         </div>
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 text-xs">
           <span className="text-[#68645E]">
-            Assigned Template:{' '}
+            Template:{' '}
             <strong className="text-[#141619]">
               {assignedTemplate.name} (v{assignedTemplate.currentVersion})
             </strong>
@@ -464,62 +464,97 @@ export function EmployeePortalViews() {
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68645E]">
-                      <th className="py-3 px-4">Request ID</th>
-                      <th className="py-3 px-4">Template</th>
-                      <th className="py-3 px-4">Submitted</th>
-                      <th className="py-3 px-4">Approval Status</th>
-                      <th className="py-3 px-4">Deployment Status</th>
-                      <th className="py-3 px-4">Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E6E1D6] text-xs">
-                    {myRequests.map((req) => {
-                      const dep = myDeployments.find(
-                        (d) => d.requestId === req.id
-                      );
-                      return (
-                        <tr key={req.id}>
-                          <td className="py-3 px-4 font-mono text-[11px]">
+              <>
+                <div className="md:hidden divide-y divide-[#E6E1D6]">
+                  {myRequests.map((req) => {
+                    const dep = myDeployments.find((d) => d.requestId === req.id);
+                    return (
+                      <div key={req.id} className="p-4 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-medium text-[#141619]">
                             {req.id}
-                          </td>
-                          <td className="py-3 px-4 text-[#141619]">
-                            {req.templateName} v{req.templateVersion}
-                          </td>
-                          <td className="py-3 px-4 text-[#68645E] tabular-nums">
-                            {formatDate(req.submittedAt)}
-                          </td>
-                          <td className="py-3 px-4">
-                            <StatusBadge status={req.status} />
-                          </td>
-                          <td className="py-3 px-4 text-[#68645E]">
+                          </span>
+                          <StatusBadge status={req.status} />
+                        </div>
+                        <div className="text-xs text-[#141619]">
+                          {req.templateName} v{req.templateVersion}
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#68645E]">
+                          <span>Submitted {formatDate(req.submittedAt)}</span>
+                          <span>
                             {dep ? (
                               <span className="inline-flex items-center gap-1 text-emerald-800 font-medium">
                                 <CheckCircle2 className="w-3.5 h-3.5" />
-                                {dep.deploymentStatus} (DEMO)
+                                {dep.deploymentStatus}
                               </span>
                             ) : req.status === 'Approved' ? (
                               'Deployed'
                             ) : (
                               'Not deployed'
                             )}
-                          </td>
-                          <td className="py-3 px-4 text-[#68645E]">
-                            {req.status === 'Pending'
-                              ? 'Awaiting Super Admin approval'
-                              : req.status === 'Approved'
-                                ? `Approved by ${req.reviewedBy || 'Super Admin'}`
-                                : req.rejectionReason || 'Rejected — revise and resubmit'}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68645E]">
+                        <th className="py-3 px-4">Request ID</th>
+                        <th className="py-3 px-4">Template</th>
+                        <th className="py-3 px-4">Submitted</th>
+                        <th className="py-3 px-4">Approval Status</th>
+                        <th className="py-3 px-4">Deployment Status</th>
+                        <th className="py-3 px-4">Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E6E1D6] text-xs">
+                      {myRequests.map((req) => {
+                        const dep = myDeployments.find(
+                          (d) => d.requestId === req.id
+                        );
+                        return (
+                          <tr key={req.id}>
+                            <td className="py-3 px-4 font-mono text-[11px]">
+                              {req.id}
+                            </td>
+                            <td className="py-3 px-4 text-[#141619]">
+                              {req.templateName} v{req.templateVersion}
+                            </td>
+                            <td className="py-3 px-4 text-[#68645E] tabular-nums">
+                              {formatDate(req.submittedAt)}
+                            </td>
+                            <td className="py-3 px-4">
+                              <StatusBadge status={req.status} />
+                            </td>
+                            <td className="py-3 px-4 text-[#68645E]">
+                              {dep ? (
+                                <span className="inline-flex items-center gap-1 text-emerald-800 font-medium">
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  {dep.deploymentStatus} (DEMO)
+                                </span>
+                              ) : req.status === 'Approved' ? (
+                                'Deployed'
+                              ) : (
+                                'Not deployed'
+                              )}
+                            </td>
+                            <td className="py-3 px-4 text-[#68645E]">
+                              {req.status === 'Pending'
+                                ? 'Awaiting Super Admin approval'
+                                : req.status === 'Approved'
+                                  ? `Approved by ${req.reviewedBy || 'Super Admin'}`
+                                  : req.rejectionReason || 'Rejected — revise and resubmit'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </div>
         </div>

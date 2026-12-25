@@ -57,10 +57,10 @@ export function NewTemplateModal({ open, onClose }: NewTemplateModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/35 backdrop-blur-[1px] p-0 sm:p-4 animate-fade-in">
       <form
         onSubmit={handleCreate}
-        className="w-full max-w-lg bg-white border border-[#E6E1D6] rounded-md shadow-lg"
+        className="w-full max-w-lg max-h-[92vh] flex flex-col bg-white border border-[#E6E1D6] rounded-t-2xl sm:rounded-xl shadow-xl overflow-hidden animate-scale-in"
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E1D6]">
           <h3 className="text-sm font-semibold text-[#141619]">
@@ -75,7 +75,7 @@ export function NewTemplateModal({ open, onClose }: NewTemplateModalProps) {
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
           <div>
             <label className="block text-xs font-medium text-[#141619] mb-1">
               Template Name
@@ -107,7 +107,7 @@ export function NewTemplateModal({ open, onClose }: NewTemplateModalProps) {
             <label className="block text-xs font-medium text-[#141619] mb-1.5">
               Starting Mode
             </label>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setMode('visual')}
@@ -178,17 +178,17 @@ export function NewTemplateModal({ open, onClose }: NewTemplateModalProps) {
           )}
         </div>
 
-        <div className="flex justify-end gap-2 px-5 py-3.5 bg-[#F7F5F0] border-t border-[#E6E1D6] rounded-b-md">
+        <div className="flex flex-col-reverse sm:flex-row justify-end gap-2 px-4 sm:px-5 py-3.5 bg-[#F7F5F0] border-t border-[#E6E1D6]">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 text-xs font-medium bg-white text-[#141619] border border-[#E6E1D6] rounded"
+            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-medium bg-white text-[#141619] border border-[#E6E1D6] rounded-lg"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="px-4 py-2 text-xs font-medium bg-[#141619] text-white rounded hover:bg-[#2A2D32]"
+            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-medium bg-[#141619] text-white rounded-lg hover:bg-[#2A2D32]"
           >
             Create Template
           </button>

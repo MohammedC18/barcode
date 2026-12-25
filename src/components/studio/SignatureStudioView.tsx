@@ -259,19 +259,19 @@ export function SignatureStudioView() {
   return (
     <div className="space-y-6">
       {/* Friendly Studio Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex bg-white border border-[#E6E1D6] rounded-xl p-1 gap-1 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto bg-white border border-[#E6E1D6] rounded-xl p-1 gap-1 shadow-xs">
           <button
             type="button"
             onClick={() => setStudioTab('library')}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg ${
+            className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs font-medium rounded-lg whitespace-nowrap ${
               studioTab === 'library'
                 ? 'bg-[#141619] text-white shadow-xs'
                 : 'text-[#68645E] hover:text-[#141619]'
             }`}
           >
-            <LayoutGrid className="w-3.5 h-3.5" />
-            Template Library
+            <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Templates</span>
             <span
               className={`px-1.5 py-0.5 text-[10px] rounded-full tabular-nums ${
                 studioTab === 'library'
@@ -286,14 +286,14 @@ export function SignatureStudioView() {
           <button
             type="button"
             onClick={() => setStudioTab('editor')}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg ${
+            className={`inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-xs font-medium rounded-lg whitespace-nowrap ${
               studioTab === 'editor'
                 ? 'bg-[#141619] text-white shadow-xs'
                 : 'text-[#68645E] hover:text-[#141619]'
             }`}
           >
-            <LayoutTemplate className="w-3.5 h-3.5" />
-            Design & Preview
+            <LayoutTemplate className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Design & Preview</span>
           </button>
         </div>
 
@@ -302,7 +302,7 @@ export function SignatureStudioView() {
             <button
               type="button"
               onClick={() => setNewModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#141619] text-white rounded-lg hover:bg-[#2A2D32] active:scale-[0.98] shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-medium bg-[#141619] text-white rounded-lg hover:bg-[#2A2D32] active:scale-[0.98] shadow-xs"
             >
               <Plus className="w-4 h-4 text-[#B89352]" />
               New or Import Template
@@ -542,11 +542,11 @@ export function SignatureStudioView() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
               <select
                 value={activeTemplate.id}
                 onChange={(e) => setSelectedTemplateId(e.target.value)}
-                className="text-xs bg-[#F7F5F0] border border-[#E6E1D6] rounded-lg px-3 py-1.5 text-[#141619]"
+                className="flex-1 sm:flex-none min-w-0 text-xs bg-[#F7F5F0] border border-[#E6E1D6] rounded-lg px-3 py-1.5 text-[#141619]"
               >
                 {templates.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -690,7 +690,7 @@ export function SignatureStudioView() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
                       <label className="block text-xs font-medium text-[#141619] mb-1.5">
                         Photo Size (px)

@@ -109,51 +109,40 @@ export function UserManagementView() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-wider text-[#68645E]">
-                  <th className="py-3 px-4">User</th>
-                  <th className="py-3 px-4">Profile ID</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Role</th>
-                  <th className="py-3 px-4">Daily Quota</th>
-                  <th className="py-3 px-4 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E6E1D6] text-xs">
-                {filteredUsers.map((user) => (
-                  <tr key={user.id} className="hover:bg-[#FBF6EC]/40">
-                    <td className="py-3.5 px-4">
-                      <div className="font-medium text-[#141619]">
+          <>
+            <div className="md:hidden divide-y divide-[#E6E1D6]">
+              {filteredUsers.map((user) => (
+                <div key={user.id} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#141619] truncate">
                         {user.name}
                       </div>
-                      <div className="text-[11px] text-[#68645E]">
-                        {user.email}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span className="inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-[#F7F5F0] border border-[#E6E1D6] text-[#141619]">
-                        {user.profileId}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <StatusBadge status={user.status} />
-                    </td>
-                    <td className="py-3.5 px-4">
+                      <div className="text-xs text-[#68645E] truncate">{user.email}</div>
+                    </div>
+                    <StatusBadge status={user.status} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#68645E] mb-1">
+                        Role
+                      </label>
                       <select
                         value={user.role}
                         onChange={(e) =>
                           updateUserRole(user.id, e.target.value as UserRole)
                         }
-                        className="text-xs bg-white border border-[#E6E1D6] rounded px-2.5 py-1.5 text-[#141619] focus:outline-none focus:border-[#B89352]"
+                        className="w-full text-xs bg-white border border-[#E6E1D6] rounded-lg px-2.5 py-1.5 text-[#141619]"
                       >
                         <option value="Super Admin">Super Admin</option>
                         <option value="Admin">Admin</option>
                         <option value="User">User</option>
                       </select>
-                    </td>
-                    <td className="py-3.5 px-4">
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#68645E] mb-1">
+                        Daily Quota
+                      </label>
                       <input
                         type="number"
                         min={1}
@@ -162,39 +151,111 @@ export function UserManagementView() {
                         onChange={(e) =>
                           updateUserQuota(user.id, Number(e.target.value))
                         }
-                        className="w-20 text-xs px-2.5 py-1.5 rounded border border-[#E6E1D6] bg-white text-[#141619] focus:outline-none focus:border-[#B89352]"
+                        className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-[#E6E1D6] bg-white text-[#141619]"
                       />
-                    </td>
-                    <td className="py-3.5 px-4 text-right">
-                      {user.status === 'Pending' ? (
-                        <button
-                          type="button"
-                          onClick={() => approvePendingUser(user.id)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded bg-[#FBF6EC] text-[#141619] border border-[#B89352] hover:bg-[#B89352] hover:text-white transition-colors"
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          Approve Login
-                        </button>
-                      ) : (
-                        <span className="text-[11px] text-[#68645E]">
-                          Verified
-                        </span>
-                      )}
-                    </td>
+                    </div>
+                  </div>
+                  {user.status === 'Pending' && (
+                    <button
+                      type="button"
+                      onClick={() => approvePendingUser(user.id)}
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#FBF6EC] text-[#141619] border border-[#B89352]"
+                    >
+                      <Check className="w-3.5 h-3.5" />
+                      Approve Login
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-wider text-[#68645E]">
+                    <th className="py-3 px-4">User</th>
+                    <th className="py-3 px-4">Profile ID</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4">Role</th>
+                    <th className="py-3 px-4">Daily Quota</th>
+                    <th className="py-3 px-4 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-[#E6E1D6] text-xs">
+                  {filteredUsers.map((user) => (
+                    <tr key={user.id} className="hover:bg-[#FBF6EC]/40">
+                      <td className="py-3.5 px-4">
+                        <div className="font-medium text-[#141619]">
+                          {user.name}
+                        </div>
+                        <div className="text-[11px] text-[#68645E]">
+                          {user.email}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span className="inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-[#F7F5F0] border border-[#E6E1D6] text-[#141619]">
+                          {user.profileId}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <StatusBadge status={user.status} />
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <select
+                          value={user.role}
+                          onChange={(e) =>
+                            updateUserRole(user.id, e.target.value as UserRole)
+                          }
+                          className="text-xs bg-white border border-[#E6E1D6] rounded-lg px-2.5 py-1.5 text-[#141619] focus:outline-none focus:border-[#B89352]"
+                        >
+                          <option value="Super Admin">Super Admin</option>
+                          <option value="Admin">Admin</option>
+                          <option value="User">User</option>
+                        </select>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <input
+                          type="number"
+                          min={1}
+                          max={1000}
+                          value={user.dailyQuota}
+                          onChange={(e) =>
+                            updateUserQuota(user.id, Number(e.target.value))
+                          }
+                          className="w-20 text-xs px-2.5 py-1.5 rounded-lg border border-[#E6E1D6] bg-white text-[#141619] focus:outline-none focus:border-[#B89352]"
+                        />
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        {user.status === 'Pending' ? (
+                          <button
+                            type="button"
+                            onClick={() => approvePendingUser(user.id)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#FBF6EC] text-[#141619] border border-[#B89352] hover:bg-[#B89352] hover:text-white transition-colors"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            Approve Login
+                          </button>
+                        ) : (
+                          <span className="text-[11px] text-[#68645E]">
+                            Verified
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
       {/* Add User Modal */}
       {addOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/35 backdrop-blur-[1px] p-0 sm:p-4 animate-fade-in">
           <form
             onSubmit={handleAddUser}
-            className="w-full max-w-md bg-white border border-[#E6E1D6] rounded-md shadow-lg"
+            className="w-full max-w-md max-h-[92vh] flex flex-col bg-white border border-[#E6E1D6] rounded-t-2xl sm:rounded-xl shadow-xl overflow-hidden animate-scale-in"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E1D6]">
               <h3 className="text-sm font-semibold text-[#141619]">
@@ -235,7 +296,7 @@ export function UserManagementView() {
                   className="w-full text-xs px-3 py-2 rounded border border-[#E6E1D6] focus:outline-none focus:border-[#B89352]"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-[#141619] mb-1">
                     Profile ID

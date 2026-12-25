@@ -47,8 +47,8 @@ export function AssignTemplateModal({ template, onClose }: AssignTemplateModalPr
     templates.find((t) => t.id === id)?.name || id;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4">
-      <div className="w-full max-w-lg bg-white border border-[#E6E1D6] rounded-md shadow-lg flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/35 backdrop-blur-[1px] p-0 sm:p-4 animate-fade-in">
+      <div className="w-full max-w-lg bg-white border border-[#E6E1D6] rounded-t-2xl sm:rounded-xl shadow-xl flex flex-col max-h-[90vh] sm:max-h-[85vh] overflow-hidden animate-scale-in">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#E6E1D6]">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-[#B89352]" />
@@ -68,7 +68,7 @@ export function AssignTemplateModal({ template, onClose }: AssignTemplateModalPr
           </button>
         </div>
 
-        <div className="p-4 border-b border-[#E6E1D6] flex items-center justify-between gap-2">
+        <div className="p-4 border-b border-[#E6E1D6] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="relative flex-1">
             <Search className="w-3.5 h-3.5 text-[#68645E] absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
@@ -76,23 +76,25 @@ export function AssignTemplateModal({ template, onClose }: AssignTemplateModalPr
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter employees..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded border border-[#E6E1D6] focus:outline-none focus:border-[#B89352]"
+              className="w-full pl-8 pr-3 py-2 sm:py-1.5 text-xs rounded-lg border border-[#E6E1D6] focus:outline-none focus:border-[#B89352]"
             />
           </div>
-          <button
-            type="button"
-            onClick={() => setSelectedIds(employees.map((e) => e.profileId))}
-            className="text-xs font-medium text-[#141619] px-2.5 py-1.5 border border-[#E6E1D6] rounded hover:bg-[#F7F5F0]"
-          >
-            Select All
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedIds([])}
-            className="text-xs font-medium text-[#68645E] px-2.5 py-1.5 border border-[#E6E1D6] rounded hover:bg-[#F7F5F0]"
-          >
-            Clear
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedIds(employees.map((e) => e.profileId))}
+              className="flex-1 sm:flex-none text-xs font-medium text-[#141619] px-3 py-1.5 border border-[#E6E1D6] rounded-lg hover:bg-[#F7F5F0]"
+            >
+              Select All
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedIds([])}
+              className="flex-1 sm:flex-none text-xs font-medium text-[#68645E] px-3 py-1.5 border border-[#E6E1D6] rounded-lg hover:bg-[#F7F5F0]"
+            >
+              Clear
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto divide-y divide-[#E6E1D6]">

@@ -264,54 +264,90 @@ export function DashboardView() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68645E]">
-                  <th className="py-3 px-5">Employee</th>
-                  <th className="py-3 px-4">Profile ID</th>
-                  <th className="py-3 px-4">Assigned Template</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-5 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E6E1D6] text-xs">
-                {actionableEmployees.map((emp) => (
-                  <tr key={emp.profileId} className="hover:bg-[#FBF6EC]/40">
-                    <td className="py-3 px-5">
-                      <div className="font-medium text-[#141619]">
+          <>
+            {/* Mobile Card List */}
+            <div className="md:hidden divide-y divide-[#E6E1D6]">
+              {actionableEmployees.map((emp) => (
+                <div key={emp.profileId} className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#141619] truncate">
                         {emp.fullName}
                       </div>
-                      <div className="text-[11px] text-[#68645E]">
+                      <div className="text-xs text-[#68645E] truncate">
                         {emp.email}
                       </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F7F5F0] border border-[#E6E1D6]">
-                        {emp.profileId}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-[#68645E]">
-                      {getTemplateName(emp.assignedTemplateId)}
-                    </td>
-                    <td className="py-3 px-4">
-                      <StatusBadge status={emp.status} />
-                    </td>
-                    <td className="py-3 px-5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => openEmployeeInStudio(emp.profileId)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded bg-[#FBF6EC] text-[#141619] border border-[#B89352] hover:bg-[#B89352] hover:text-white transition-colors"
-                      >
-                        Fix in Studio
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
+                    </div>
+                    <StatusBadge status={emp.status} />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#68645E]">
+                    <span className="font-mono px-2 py-0.5 rounded bg-[#F7F5F0] border border-[#E6E1D6] text-[#141619]">
+                      {emp.profileId}
+                    </span>
+                    <span className="truncate">{getTemplateName(emp.assignedTemplateId)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openEmployeeInStudio(emp.profileId)}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#FBF6EC] text-[#141619] border border-[#B89352] hover:bg-[#B89352] hover:text-white transition-colors"
+                  >
+                    Fix in Studio
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-[#F7F5F0]/70 border-b border-[#E6E1D6] text-[11px] font-semibold uppercase tracking-[0.06em] text-[#68645E]">
+                    <th className="py-3 px-5">Employee</th>
+                    <th className="py-3 px-4">Profile ID</th>
+                    <th className="py-3 px-4">Assigned Template</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-5 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-[#E6E1D6] text-xs">
+                  {actionableEmployees.map((emp) => (
+                    <tr key={emp.profileId} className="hover:bg-[#FBF6EC]/40">
+                      <td className="py-3 px-5">
+                        <div className="font-medium text-[#141619]">
+                          {emp.fullName}
+                        </div>
+                        <div className="text-[11px] text-[#68645E]">
+                          {emp.email}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4">
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#F7F5F0] border border-[#E6E1D6]">
+                          {emp.profileId}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-[#68645E]">
+                        {getTemplateName(emp.assignedTemplateId)}
+                      </td>
+                      <td className="py-3 px-4">
+                        <StatusBadge status={emp.status} />
+                      </td>
+                      <td className="py-3 px-5 text-right">
+                        <button
+                          type="button"
+                          onClick={() => openEmployeeInStudio(emp.profileId)}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#FBF6EC] text-[#141619] border border-[#B89352] hover:bg-[#B89352] hover:text-white transition-colors"
+                        >
+                          Fix in Studio
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

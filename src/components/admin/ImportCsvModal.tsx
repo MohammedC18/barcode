@@ -88,9 +88,9 @@ export function ImportCsvModal({ open, onClose }: ImportCsvModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/35 backdrop-blur-[1px] p-0 sm:p-4 animate-fade-in">
       <div
-        className="w-full max-w-xl bg-white border border-[#E6E1D6] rounded-md shadow-lg"
+        className="w-full max-w-xl max-h-[92vh] flex flex-col bg-white border border-[#E6E1D6] rounded-t-2xl sm:rounded-xl shadow-xl animate-scale-in overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
@@ -111,7 +111,7 @@ export function ImportCsvModal({ open, onClose }: ImportCsvModalProps) {
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F7F5F0] border border-[#E6E1D6] rounded p-3">
             <div className="text-xs text-[#68645E]">
               Required columns: <code className="text-[#141619] font-mono">profileId, fullName, email</code>
@@ -170,18 +170,18 @@ export function ImportCsvModal({ open, onClose }: ImportCsvModalProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 px-5 py-3.5 bg-[#F7F5F0] border-t border-[#E6E1D6] rounded-b-md">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2 sm:gap-2.5 px-4 sm:px-5 py-3.5 bg-[#F7F5F0] border-t border-[#E6E1D6]">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 text-xs font-medium text-[#141619] bg-white border border-[#E6E1D6] rounded hover:bg-[#F7F5F0]"
+            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-medium text-[#141619] bg-white border border-[#E6E1D6] rounded-lg hover:bg-[#F7F5F0]"
           >
             Close
           </button>
           <button
             type="button"
             onClick={() => processCsvString(csvText)}
-            className="px-4 py-2 text-xs font-medium bg-[#141619] text-white rounded hover:bg-[#2A2D32]"
+            className="w-full sm:w-auto px-4 py-2.5 sm:py-2 text-xs font-medium bg-[#141619] text-white rounded-lg hover:bg-[#2A2D32]"
           >
             Parse & Import
           </button>
